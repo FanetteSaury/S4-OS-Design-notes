@@ -1,0 +1,3 @@
+When power is initialized on the system, the execution starts at a fixed memory location, usually stored in ROM or flash memory on the mainboard. After the BIOS or UEFI has completed some checks on the hardware, the BIOS/UEFI loads the bootloader from the first sector of the boot device. The bootloader then loads the operating system kernel into memory. The init system starts system services to run the computer.
+
+Common bootstrap loader, i.e. GRUB, allow the selection of a kernel from various locations (disks, versions, kernel options).

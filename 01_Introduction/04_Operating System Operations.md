@@ -16,7 +16,7 @@ The kernel is interrupt driven (hardware and software):
 - Example: A user browsing the web while listening to music and downloading a file.
 # Dual- and Multi-Mode Operation
 
-Dual-mode operation allows the OS to protect itself and other system components. It is split into **user mode** and **kernel mode**. Only the OS can change the Mode bit which is provided by the hardware. The hardware checks if the mode bit is set or not.
+Dual-mode operation allows the OS to protect itself and other system components. It is split into **user mode** and **kernel mode**. Only the OS can change the **mode bit** which is provided by the hardware. The hardware checks if the mode bit is set or not.
 
 All instruction can be executed in kernel mode. In user mode, some important operations can't be executed.
 
