@@ -1,6 +1,6 @@
 # Operating System Services
 
-Operating Systems provide an environment for execution of programs and services to programs and users.
+An operating system provides an environment for execution of programs and services to programs and users.
 
 Functions that are helpful to the user:
 - **User Interface**: Almost all operating systems have a user interface (UI)

@@ -3,7 +3,7 @@ When a computer system boots, the bootstrap program is started by the hardware. 
 The kernel is interrupt driven (hardware and software):
 - Hardware interrupt by one of the devices (see [[01_Computer System Structure#Interrupt-driven|Interrupt-driven I/O]])
 - Software interrupt (exception or trap) (see [[01_Computer System Structure#Interrupt-driven|Interrupt-driven I/O]])
-# Multiprogramming (Batch system):
+# Multiprogramming
 - A technique where multiple programs reside in memory at the same time. Usually, only a subset of total jobs in system is kept in memory and one job is selected and run via job scheduling.
 - The CPU switches between them to **maximize CPU utilization**, but only **one program executes at a time**.
 - Example: In early batch processing systems, multiple jobs were loaded into memory, and the CPU switched between them when one job was waiting for I/O.
