@@ -63,7 +63,7 @@ The jump back out of the interrupt service routine is done using special instruc
 
 ![[interrupt_driven_io_2.png]]
 
-Most CPUs have two interrupt request lines. One is the nonmaskable interrupt, which is reserved for events such as unrecoverable memory errors. The second interrupt line is maskable: it can be turned off by the CPU before the execution of critical instruction sequences that must not be interrupted. The maskable interrupt is used by device controllers to request service.
+Most CPUs have two interrupt request lines. One is the non-maskable interrupt, which is reserved for events such as unrecoverable memory errors. The second interrupt line is maskable: it can be turned off by the CPU before the execution of critical instruction sequences that must not be interrupted. The maskable interrupt is used by device controllers to request service.
 
 Unlike hardware interrupts, which are triggered by external devices (e.g., keyboard, network), traps and exceptions originate **from within the processor** during execution.
 An **exception** is a broader term that includes traps, faults, and aborts. Exceptions are **synchronous events** caused by the program's execution.

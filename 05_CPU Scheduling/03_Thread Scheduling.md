@@ -1,0 +1,5 @@
+If it is allowed to have more than one thread in a process, thread scheduling is important instead of process scheduling.
+
+There is a slight distinction between user and kernel threads:
+- In [[03_Multithreading Models#Many-to-One|many-to-one]] and [[03_Multithreading Models#Many-to-One|many-to-many]] multithreading models, the thread library schedules the user threads. Because the competition which user thread is running is done within the process, it is known as process-contention scope (PCS).
+- Primarily used in systems with the [[03_Multithreading Models#One-to-One|one-to-one]] multithreading model, where each user-level thread is mapped to a dedicated kernel-level thread, the system contention scope (SCS) is used. It is also used in [[03_Multithreading Models#Many-to-One|many-to-many]] models to schedule the kernel threads. Scheduling competition occurs among all threads in the system, regardless of which process they belong to.
