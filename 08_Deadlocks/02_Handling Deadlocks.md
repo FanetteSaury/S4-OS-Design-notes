@@ -4,7 +4,7 @@ There are different approaches of handling deadlocks:
 - Ignore the problem and pretend that deadlocks will never occur
 # Deadlock Prevention
 
-The main goal of complete deadlock prevention is to invalidate one of the [[01_Introduction#Characterization|four conditions that have to be fulfilled to create a deadlock]]. The following list provides insight into how to invalidate them:
+The main goal of complete deadlock prevention is to invalidate one of the [[08_Deadlocks/01_Introduction#Characterization|four conditions that have to be fulfilled to create a deadlock]]. The following list provides insight into how to invalidate them:
 - **Mutual Exclusion**: all resources are shared (i.e. only read-only files) and can be accessed by multiple processes simultaneously. This is unrealistic to be implemented especially for non-sharable resources.
 - **Hold and Wait**: whenever a process requests a resource, it does not hold any other resources
 	- process must request and allocate all its resources before it begins execution or it can only be done if the process has none allocated to it (strict two phase locking)
@@ -34,7 +34,7 @@ The choice of which avoidance algorithm to use depends on the fact whether there
 - Multiple instances per resource type $\implies$ [[#Banker's Algorithm]]
 ### Resource Allocation Graph
 
-Additionally to the concepts described in the [[01_Introduction#Resource Allocation Graph|introduction part]], there are **claim edges** $P_i \rightarrow R_j$, indicating that a process $P_i$ may request resource $R_j$. In this case, $P_i$ can request the resource but hasn't yet. It is represented using a dashed line.
+Additionally to the concepts described in the [[08_Deadlocks/01_Introduction#Resource Allocation Graph|introduction part]], there are **claim edges** $P_i \rightarrow R_j$, indicating that a process $P_i$ may request resource $R_j$. In this case, $P_i$ can request the resource but hasn't yet. It is represented using a dashed line.
 
 - Claim Edge $\rightarrow$ Request Edge: when a process requests a resource, it will be converted to a request edge.
 - Request Edge $\rightarrow$ Assignment Edge: when the resource is allocated to the process, the request edge is converted to an assignment. The direction will change $R_j \rightarrow P_i$.

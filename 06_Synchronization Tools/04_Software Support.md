@@ -1,7 +1,7 @@
 The solutions described in [[03_Hardware Support]] are complicated and generally inaccessible to application programmers. This is the reason why OS designers built software tools to solve the CS problem.
 # Mutex Locks
 
-The simplest form of a solution is a mutual exclusive lock, abbreviated by mutex lock. Before entering a critical section, the process must ``acquire()`` a lock and ``release()`` it afterward processing it. The calls for acquiring and releasing the locks must be atomic so two threads can't execute them simultaneously. That's why they are usually implemented via [[03_Hardware Support#Hardware Instructions|hardware instructions]].
+The simplest form of a solution is a mutual exclusive lock, abbreviated by mutex lock. Before entering a critical section, the process must ``acquire()`` a lock and ``release()`` it after processing it. The calls for acquiring and releasing the locks must be atomic so two threads can't execute them simultaneously. That's why they are usually implemented via [[03_Hardware Support#Hardware Instructions|hardware instructions]].
 
 ![[sync_software_mutex_lock.png]]
 
