@@ -2,7 +2,7 @@ A free frame is necessary to load a page that was referenced and caused a page f
 
 ![[virtual_memory_page_replacement_need.png]]
 
-An additional bit in each page table entry is used to determine whether the page has been modified recently. The bit is called modify or dirty bit and set whenever a write operation is performed onto the page. In case a page out operation has to be performed, only pages that have the dirty bit set have to be written back to disk.
+An additional bit in each page table entry is used to determine whether the page has been modified recently. The bit is called ***modify*** or ***dirty bit*** and set whenever a write operation is performed onto the page. In case a page out operation has to be performed, only pages that have the dirty bit set have to be written back to disk.
 # Basic Page Replacement
 
 1. Find the location of the desired page on disk
@@ -20,14 +20,14 @@ Now there are potentially 2 page transfers for a page fault (page out of victim 
 
 A **frame-allocation algorithm** determines how many frames are assigned to each process and which frame to replace.
 
-In comparison, a page-replacement algorithm is used to determine which page to write back onto disk to load another page. The objective of the algorithm is to have the lowest page-fault rate on both first access and re-access.
+In comparison, a **page-replacement algorithm** is used to determine which page to write back onto disk to load another page. The objective of the algorithm is to have the lowest page-fault rate on both first access and re-access.
 
 If we have more frames in the memory allocated simultaneously (= more physical memory space), there are less page faults:
 
 ![[virtual_memory_page_replacement_algorithm.png]]
 ## First-In First-Out (FIFO)
 
-In FIFO, a FIFO queue maintains the order in which pages are loaded into memory. In case there is no free frame, the page that was loaded first is evicted. 
+In FIFO, a FIFO queue maintains the order in which pages are loaded into memory. In case there is no free frame, the page that was loaded first is evicted.
 
 The reference string refers to the order in which pages are accessed. The memory space in the following example is limited to 3 frames at the same time.
 
@@ -52,7 +52,7 @@ This can also be seen in a graph:
 
 The optimal page replacement algorithm is a theoretical algorithm that can be used as a comparison tool for a custom procedure. It is guaranteed to lead to the least amount of page faults.
 
-The page that will not be used for the longest period of time is replaced. That is, it looks into future references (which is not possible in real implementations) and chooses the victim page that will be used the last.
+The page that will not be used for the longest period of time is replaced. That is, it looks into future references (which is not possible in real implementations) and chooses the victim page that will be used last.
 
 ![[virtual_memory_page_replacement_optimal.png]]
 ## Least Recently Used (LRU)
@@ -113,7 +113,7 @@ A strategy to implement a global page-replacement policy is called "reclaiming p
 ![[virtual_memory_page_replacement_reclaiming.png]]
 # Thrashing
 
-If a process does not have "enough" pages, a lot of paging is performed, leading to a very high page-fault rate. This circumstance is called "thrashing"
+If a process does not have "enough" pages, a lot of paging is performed, leading to a very high page-fault rate. This circumstance is called ***thrashing***.
 
 This leads to:
 - low CPU utilization

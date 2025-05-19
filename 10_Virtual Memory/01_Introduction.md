@@ -1,4 +1,4 @@
-As already mentioned in [[09_Main Memory/01_Introduction|main memory introduction]], a program needs to be loaded into memory to be executed. However, the entire program is rarely used to successfully start and run the program. The central idea of virtual memory is to reduce the amount of memory a program needs to run at a given time. If something is missing, we can load it at this time.
+As already mentioned in the [[09_Main Memory/01_Introduction|main memory introduction]], a program needs to be loaded into memory to be executed. However, the entire program is rarely used to successfully start and run the program. The central idea of virtual memory is to reduce the amount of memory a program needs to run at a given time. If something is missing, we can load it at this time.
 As programs take less memory while running, more programs can run at the same time (higher degree of multiprogramming).
 # Virtual Memory and Address Space
 

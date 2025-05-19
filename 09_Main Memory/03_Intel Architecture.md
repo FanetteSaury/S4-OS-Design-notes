@@ -6,7 +6,7 @@ Intel is one of the most dominant chip manufacturer.
 The IA-32 architecture supports both segmentation and segmentation with paging.
 
 Segmentation refers to dividing the memory into their usage types (i.e. symbol table, code, global variables). Each segment has a different size (when used without paging), up to 4 GB or 16 K per process. The segments are divided into two partitions:
-1. up to 8K segments and private to the process (kept in local descriptor table - LDT)
+1. up to 8K segments are private to the process (kept in local descriptor table - LDT)
 2. up to 8K segments shared among all processes (kept in global descriptor table - GDT)
 
 A logical 32 bit address is separated into:
@@ -22,7 +22,7 @@ which produces a linear address:
 | 13 bits     | 1 bit                | 2 bits         | 16 bit |
 ![[main_memory_intel_ia32_linear_addr.png]]
 
-When paging is used, the linear address is given to the paging unit which generates the physical address in main memory. It uses two level paging to retrieve the final address.
+When paging is used, the linear address is given to the paging unit (MMU) which generates the physical address in main memory. It uses two level paging to retrieve the final address.
 
 ![[main_memory_intel_ia32_physical_addr.png]]
 

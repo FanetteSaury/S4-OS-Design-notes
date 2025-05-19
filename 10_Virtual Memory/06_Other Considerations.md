@@ -28,7 +28,7 @@ Program structure affects the program performance in terms of memory access.
 ![[virtual_memory_others_program_structure.png]]
 # I/O Interlock
 
-If an I/O devices is used, the buffer should be fixed to a certain location in the physical memory to ensure that it is saved into the right place of the process.
+If an I/O device is used, the buffer should be fixed to a certain location in the physical memory to ensure that it is saved into the right place of the process.
 
 To avoid an error, I/O interlocks are used. They enforce that pages are locked into memory (pinning of pages).
 

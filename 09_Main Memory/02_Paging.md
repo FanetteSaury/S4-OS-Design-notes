@@ -23,7 +23,7 @@ The translation of a logical address is done using the page table:
 In the following image, a page size of 4 KB = $2^{12}$ bytes, so 12 bits are used for the offset. This is represented by the hexadecimal numbers inside of the frame.
 ![[main_memory_paging_address_translation.png]]
 
-Here is an example of the allocation of a new process:
+Here is an example of the allocation of a new process (grey slots are empty):
 ![[main_memory_paging_free_frames.png]]
 # Page Tables
 
@@ -106,7 +106,7 @@ Instead of maintaining the mapping of pages to frames for each process, all phys
 - virtual address of the page that is stored in the frame
 - information about the process that owns the page
 
-This approach decreases the amount of memory needed to store each page table. However, it increases the time needed to search the table when a reference occurs (linear traversal). Using a has table and TLBs can reduce the required time.
+This approach decreases the amount of memory needed to store each page table. However, it increases the time needed to search the table when a reference occurs (linear traversal). Using a hash table and TLBs can reduce the required time.
 
 ![[main_memory_paging_inverted_pt.png]]
 # Swapping
@@ -120,11 +120,11 @@ A process can be swapped temporarily out of memory to a backing store (secondary
 If the next process to receive CPU time is not in memory, another process has to be swapped out and the desired process has to be swapped in. This can significantly increase the time required to perform a context switch.
 However, there are other constraints on swapping as well:
 - pending I/O (can't swap out a process as the I/O would occur to the wrong process then, possibly leading to a corrupt process)
-- as a solution, I/O can always be transferred to kernel space and the to the I/O device or into the other direction. This process is known as double buffering and adds an overhead.
+- as a solution, I/O can always be transferred to kernel space and then to the I/O device or into the other direction. This process is known as double buffering and adds an overhead.
 
 Standard swapping is not very commonly seen in modern OSes, modified versions are usually deployed.
 
-On mobile systems, swapping is normally not supported because the use flash memory, having a limited number of write cycles. They have other approaches to free memory if it is low:
+On mobile systems, swapping is normally not supported because they use flash memory, having a limited number of write cycles. They have other approaches to free memory if it is low:
 - iOS asks apps to voluntarily release allocated memory
 	- read-only data is thrown out and reloaded from flash if needed
 	- failure to free can result in termination

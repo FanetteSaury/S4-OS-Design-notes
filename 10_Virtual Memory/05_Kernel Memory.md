@@ -1,7 +1,7 @@
 Kernel memory allocation is usually treated differently from user memory, because the kernel often requests memory for structures of varying sizes. It is often allocated from a free-memory pool. Additionally, some kernel memory needs to be contiguous.
 # Buddy System
 
-In the buddy system, memory is allocated from a fixed-size segment consisting of contiguous pages. Is is done using a power-of-2 allocator. This means that requests are always fulfilled in units sized as power of 2. Therefore, requests are rounded up to the next highest power of 2. If a smaller allocation needed than is available, the current chunk is split into two buddies of next-lower power of 2.
+In the buddy system, memory is allocated from a fixed-size segment consisting of contiguous pages. It is done using a power-of-2 allocator. This means that requests are always fulfilled in units sized as power of 2. Therefore, requests are rounded up to the next highest power of 2. If a smaller allocation needed than is available, the current chunk is split into two buddies of next-lower power of 2.
 
 Example: 256 KB ($2^{18}$ bytes) chunk available, kernel requests 21 KB
 1. Round up the request to the next higher power of 2: 21 KB = $32$ KB = $2^{15}$ bytes

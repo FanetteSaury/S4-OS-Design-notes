@@ -30,7 +30,7 @@ Initially, all valid-invalid bits are set to *i* (invalid).
 3. If the page is just not in memory, a free frame has to be found where the necessary page can be inserted. Most operating systems maintain a free-frame list, a pool of free frames for satisfying such requests. Before the allocation, the OS typically performs a technique known as zero-fill-on-demand, in which the content of the frame is zeroed-out before being allocated for security reasons.
 4. Swap page into frame via scheduled disk operation
 5. Reset tables to indicate that the page is in memory now (valid bit = v)
-6. Restart the instruction that cause the page fault
+6. Restart the instruction that caused the page fault
 
 ![[virtual_memory_demand_paging_pf.png]]
 # Worst Case in Demand Paging
