@@ -22,7 +22,7 @@ There are several hardware components involved to establish the I/O subsystem:
 ![[io_systems_pc_bus_structure.png]]
 # CPU Accessing the Device
 
-With the help of the device driver, the OS translates instructions or I/O commands to device specific instructions. The I/O devices usually provide registers where the driver places the commands, addresses, and the data to write, or they read data from the register to check whether the execution has successfully completed. In general, they provide a data-in register (data to write), a data-out register (return values), a status register containing status codes, and a control register to submit operation instructions.
+With the help of the device driver, the OS translates instructions or I/O commands to device specific instructions. The I/O devices usually provide registers where the driver places the commands, addresses, and the data to write, or they read data from the register to check whether the execution has successfully completed. In general, they provide a data-in register (return values from the I/O device), a data-out register (data to write to the I/O device), a status register containing status codes, and a control register to submit operation instructions.
 
 But how does the CPU access the device using the bus? There are several methods that provide a solution to this question.
 ## Memory-mapped I/O

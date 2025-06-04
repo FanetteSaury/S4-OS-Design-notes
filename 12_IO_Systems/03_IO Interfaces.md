@@ -32,7 +32,7 @@ The kernel I/O subsystem provides additional functionalities that are important:
 - **Buffering**: data is stored in memory while it is transferred between devices to cop with device speed and transfer size mismatches as well as to maintain "copy semantics" (code should be executed in order without modifying any memory that maybe would be copied to a device)
 	- Double Buffering: the kernel uses two system buffers to improve data transfer efficiency and throughput. While one kernel buffer is actively engaged with an I/O device (e.g., being filled with data from a disk or sending data to a network card), the other buffer can simultaneously transfer data to or from an application's memory space.
 - **Caching**: a copy of frequently accesses data is held on a faster device to provide quicker response times
-- **Spooling**: the output for a device is held if it can only server one request at a time (i.e. a printer)
+- **Spooling**: the output for a device is held if it can only serve one request at a time (i.e. a printer)
 - **Device Reservation**: provide exclusive access to a device for a user process
 - **Error Handling**: recovering from disk read, device unavailable, transient write failures with a retry for example. Most OSes return an error number or code when the I/O request fails.
 - **I/O Protection**: User processes may accidentally or purposefully (malicious) attempt to disrupt normal operation via illegal I/O instructions. Therefore, all I/O instructions are defined to be privileged and are executed using system calls.

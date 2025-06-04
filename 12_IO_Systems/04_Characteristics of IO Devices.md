@@ -25,6 +25,6 @@ Broadly, I/O devices can be grouped by the OS into:
 
 - **Blocking**: when I/O is performed, the process is suspended until the I/O is completed. This is easy to use and implement, but generates a big overhead.
 - **Nonblocking**: even though the I/O might cannot fulfill the requested number of bytes (read or write), it just returns as much as possible. The process can instantly continue its operation.
-- **Asynchronous**: when the I/O request has been issues, the process runs while the I/O is being executed. The I/O subsystem signals the process when the I/O operation is completed.
+- **Asynchronous**: when the I/O request has been issued, the process runs while the I/O is being executed. The I/O subsystem signals the process when the I/O operation is completed.
 
 ![[io_systems_characteristics_io_devices_transfer_schedule.png]]
