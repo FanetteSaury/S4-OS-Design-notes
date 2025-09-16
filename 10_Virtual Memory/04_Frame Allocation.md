@@ -4,10 +4,11 @@ There are two major allocation schemes:
 - fixed allocation
 - priority allocation
 # Fixed Allocation
+>[! TODO] ❤️
 
-In equal allocation, the number of frames is equally allocated to all existing processes. Some frames may be kept free in a free frame buffer pool.
+In **equal allocation**, the number of frames is equally allocated to all existing processes. Some frames may be kept free in a free frame buffer pool.
 
-In proportional allocation, the number of frames is allocated according to the size of the process and also dependent of the number of processes loaded into memory.
+In **proportional allocation**, the number of frames is allocated according to the size of the process and also dependent of the number of processes loaded into memory.
 
 $$
 \begin{align}

@@ -54,6 +54,7 @@ In the Banker's algorithm:
 - **Allocation**: n x m matrix, if $Allocation[i, j] = k$, then process $P_i$ is currently allocated to $k$ instances of $R_j$
 - **Need**: n x m matrix, $Need[i, j] = k$, then $P_i$ needs $k$ more instances of $R_j$ to complete
 	- Need is calculated using Max and Allocation: $Need = Max - Allocation$
+>[!TODO] excellent video on the matter : https://www.youtube.com/watch?v=bYFVbzLLxfY
 #### Safety Algorithm
 
 The safety algorithm is used to check whether the current system is in [[#Safe State]]. A state is considered safe if it is possible for all processes to finish executing (terminate). Since the system cannot know when a process will terminate, or how many resources it will have requested by then, the system assumes that all processes will eventually attempt to acquire their stated maximum resources and terminate soon afterward.

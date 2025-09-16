@@ -10,7 +10,7 @@ $bitmap[i] = 1 \implies$ block at index ***i*** is free
 
 A bitmap only requires a small amount of storage space as only one bit is saved for each block.
 ![[fs_implementation_free_space_bitmap_2.png]]
-
+(*one cluster = one state*)
 Additionally, it is easy to find contiguous files by checking neighbor bits.
 # Linked list (free list)
 
@@ -24,6 +24,7 @@ The grouping free space management scheme is a modified [[#Linked list (free lis
 
 In counting, the free space list has entries containing addresses to free blocks and a count of contiguous free blocks. Therefore, for each contiguous collection of free blocks, the address of the first block and the count of the following free blocks are saved.
 # Efficiency and Performance
+>[! Warning] main takeaway :
 
 The efficiency of the system depends on various factors:
 - disk allocation and directory algorithms

@@ -33,7 +33,7 @@ System programs should be used to back up data from disk to another storage devi
 
 Log structured file systems record each metadata update to a file system as a transaction. All transactions are written to a central log file which can reside on a separate device or section of the disk. A transaction is considered committed once it is written to the log file. However, the file system may not be updated at this point. The file system accesses the log and performs the tasks/transactions that it is ordered. After completing a transaction, it is removed from the log file.
 
-If the file system crashes, all remaining transactions in the log must still be performed, resulting in an easy recovery method.
+If the file system crashes, all remaining transactions in the log must still be performed, resulting in an easy recovery method.04_Other
 ### Example - WAFL File System
 
 The "write-anywhere file layout" file system is used in distributed file system appliances. It is random access and write optimized for fast operation.
@@ -42,6 +42,6 @@ Each file system has a root inode. The metadata of a file lives in the files.
 
 ![[fs_implementation_recovery_log_structure_wafl_1.png]]
 
-For each file system modification, a snapshot is created. When a block changes, the snapshot keeps the old version. Everything works with moving pointers, no writing has to be performed for maintaining data blocks. Therefore, it is very fast for writing.
+For each file system modification, a snapshot is created. When a block changes, the snapshot keeps the old version. Everything works with **moving pointers, no writing has to be performed for maintaining data blocks**. Therefore, it is **very fast** for writing.
 
 ![[fs_implementation_recovery_log_structure_wafl_2.png]]

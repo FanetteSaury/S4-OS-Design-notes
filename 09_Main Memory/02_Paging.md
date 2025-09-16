@@ -6,8 +6,11 @@ The pages of a program can thus be mapped to the available frames in main memory
 
 Although no external fragmentation can occur, internal fragmentation happens if a process' request does not exactly fit into the requested pages.
 # Address Translation Scheme
+>[! TODO]
+>Watch useful illustration https://www.youtube.com/watch?v=6neHHkI0Z0o
 
 A logical address consists of page number (p) and an offset (d) within the page. The size of the virtual address depends on the size of the logical address space and the size of the page:
+> [! TODO ] have in mind before exam
 - if the space has a size of $2^m$ bytes, $m$ bits are required for an address in total
 - if a page has a size of $2^n$ bytes, $n$ bits are used as offsets (each byte of the page needs a unique address)
 

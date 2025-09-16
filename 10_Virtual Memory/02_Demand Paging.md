@@ -70,16 +70,17 @@ To achieve a good EAT, page faults have to occur very rarely.
 2. Copy entire process image to swap space at process load time to page in and out of the swap space (= increased speed of swapping)
 3. Pages containing program code don't have to be updated after they have been paged out. Not doing so will save some time
 # Copy-on-Write (COW)
+>[! TODO learn]
+>
+Copy-on-Write (COW) allows both parent and child processes (**after a `fork()` system call)** **to initially share the same pages in memory**, resulting in a minimized memory usage for child processes. If either process modifies a shared page, this page is copied and modified accordingly.
 
-Copy-on-Write (COW) allows both parent and child processes (after a `fork()` system call) to initially share the same pages in memory, resulting in a minimized memory usage for child processes. If either process modifies a shared page, this page is copied and modified accordingly.
-
-This can be forced using the `vfork()` system call.
+This can be forced using the **`vfork()` system call.**
 
 Here, $process_1$ is the child of $process_2$. They use COW and share the same pages initially:
 
 ![[virtual_memory_demand_paging_cow.png]]
 
-When $process_1$ modifies a page, only this page is copied and linked:
+When $process_1$ modifies a page, only **this page is copied and linked:**
 
 ![[virtual_memory_demand_paging_cow_2.png]]
 

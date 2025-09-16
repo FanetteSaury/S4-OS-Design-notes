@@ -103,7 +103,7 @@ There are two types of fragmentation:
 The 50-percent rule states that if N blocks are allocated, $0.5*N$ blocks are lost to fragmentation which leads to $\frac{1}{3}$ unusable memory space.
 ### Compaction
 
-All of the [[#Placement Algorithm]] suffer from external fragmentation. This can be reduced by using compaction. Compaction shuffles the memory contents to put all free memory together in one block. This is only possible if relocation is dynamic, allowing to change the mappings from virtual to physical addresses during runtime.
+All of the [[#Placement Algorithm]] suffer from external fragmentation. This can be reduced by using compaction. Compaction shuffles the memory contents to **put all free memory together in one block.** This is only possible if relocation is dynamic, allowing to change the mappings from virtual to physical addresses during runtime.
 ## Paging
 
 See [[02_Paging]]

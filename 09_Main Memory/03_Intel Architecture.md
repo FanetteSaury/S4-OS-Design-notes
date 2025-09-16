@@ -27,7 +27,12 @@ When paging is used, the linear address is given to the paging unit (MMU) which 
 ![[main_memory_intel_ia32_physical_addr.png]]
 
 ![[main_memory_intel_ia32_physical_addr_2.png]]
-## Page Address Extension
+## Page Address Extension (PAE)
+>[!Todo] PAE video
+
+> [!Warning] will be at exam most probably
+
+![[Pasted image 20250608150707.png]]
 
 Because the 32 bit addressing limits the physical address space to 4 GB, Intel created the page address extension (PAE), allowing 32 bit applications access to more than 4 GB of memory space.
 

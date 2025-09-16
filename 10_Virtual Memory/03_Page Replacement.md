@@ -38,17 +38,24 @@ The example above results in 15 page faults.
 
 Generally, the rule states that if we can maintain more frames in physical memory, the amount of page faults decreases. However, Bélàdy's anomaly proves that this is not true for FIFO. Adding more frames can cause more page faults.
 
-Example with the reference string: `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`
 
-![[virtual_memory_page_replacement_fifo_belady.png]]
+Example with the reference string: `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5
+
+| Page 1                    | 1   | 1   | 1   | 2   | 3   | 4   | 1   | 1   | 1   | 2   | 5   | 5   |
+| ------------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Page 2                    |     | 2   | 2   | 3   | 4   | 1   | 2   | 2   | 2   | 5   | 3   | 3   |
+| Page 3                    |     |     | 3   | 4   | 1   | 2   | 5   | 5   | 5   | 3   | 4   | 4   |
+| Page fault ? O:yes / X:No | O   | O   | O   | O   | O   | O   | O   | X   | X   | O   | O   | X   |
 = 9 page faults
+> [! Warning] avant exam relire ordre FIFO !!
+
 
 if we have 4 frames that can be allocated simultaneously, the number of page faults increases to 10:
 ![[virtual_memory_page_replacement_fifo_belady_2.png]]
 
 This can also be seen in a graph:
 ![[virtual_memory_page_replacement_fifo_belady_3.png]]
-## Optimal
+## Optimal (Bélàdy's algorithm)
 
 The optimal page replacement algorithm is a theoretical algorithm that can be used as a comparison tool for a custom procedure. It is guaranteed to lead to the least amount of page faults.
 
@@ -56,14 +63,15 @@ The page that will not be used for the longest period of time is replaced. That 
 
 ![[virtual_memory_page_replacement_optimal.png]]
 ## Least Recently Used (LRU)
+> [!TODO] this is very important for the exam !
 
 The LRU algorithm is close to the optimal algorithm in terms of number of page faults. It replaces the page that has not been used in the most amount of time.
 
 ![[virtual_memory_page_replacement_lru.png]]
 
-There are two possibilities to implement LRU. In the counter implementation, each page table entry saves the time when it was used. When a page needs to be changed, the counters can be taken into consideration to find the smallest value.
+There are two possibilities to implement LRU. In the **implementation with a counter**, each page table entry saves the nb of times it was used. When a page needs to be changed, evict the frame whose mapped page has the smallest value.
 
-Another implementation method is using a stack. The stack contains page numbers in a double link form. If a page is referenced, it is moved to the top of the stack. In case of a page fault, the bottom page of the stack is replaced.
+Another implementation method is using a **stack**. The stack contains page numbers in a double link form. If a page is referenced, it is moved to the top of the stack. In case of a page fault, the bottom page of the stack is replaced.
 
 ![[virtual_memory_page_replacement_lru_stack.png]]
 ## Second Chance
@@ -78,7 +86,7 @@ The algorithm can be implemented using a linked list as a clock where pointers h
 
 ![[virtual_memory_page_replacement_second_chance.png]]
 ### Enhancement
-
+>[! TODO] great, do note on what each bit name means ~
 The algorithm can be improved by considering the combination of the reference bit and the dirty bit (reference, dirty):
 - `(0, 0)`: the page has neither been recently used nor modified (= best page to replace)
 - `(0, 1)`: not recently used but modified (= must write to disk but unlikely to be used soon again)
@@ -86,7 +94,7 @@ The algorithm can be improved by considering the combination of the reference bi
 - `(1, 1)`: recently used and modified (= will probably be used again soon and need to write out before replacement)
 
 Using the second chance replacement algorithm, replace the page in the lowest non-empty class. 
-## Counting
+## Counting algorithms (LFU and MFU)
 
 In counting algorithms, a counter is used to save the number of references that have been made to each page.
 
@@ -108,7 +116,7 @@ In global replacement, the victim page is selected from the set of all frames. T
 In contrast, when performing local replacement, a page to replace is selected from its own set of allocated frames. This results in a more consistent per-process performance but also makes it possible to underutilize the memory space.
 ## Reclaiming Pages
 
-A strategy to implement a global page-replacement policy is called "reclaiming pages". In this case, the OS performs page replacement in advance to always have sufficient space in the free-frame list. Page replacement is triggered when the list of free frames falls below a certain threshold.
+A strategy to implement a global page-replacement policy is called "reclaiming pages". In this case, the OS performs page replacement in advance to always have sufficient space in the free-frame list. **Page replacement is triggered when the list of free frames falls below a certain threshold.**
 
 ![[virtual_memory_page_replacement_reclaiming.png]]
 # Thrashing
